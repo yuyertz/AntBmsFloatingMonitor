@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="240dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_floating_hud"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- 顶部栏：连接状态 + 锁位置 + 关闭 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvHudConnStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="● 未连接"
+            android:textColor="#9BA3B0"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnHudLock"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:alpha="0.55"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="锁定位置"
+            android:src="@android:drawable/ic_lock_idle_lock"
+            android:tint="#9BA3B0" />
+
+        <ImageButton
+            android:id="@+id/btnHudClose"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="4dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="关闭悬浮窗"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:tint="#9BA3B0" />
+    </LinearLayout>
+
+    <!-- 核心驾驶数据区：大字号SOC + 电压 + 电流 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvHudSoc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--%"
+            android:textColor="#00E676"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvHudVoltage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--.-V"
+                android:textColor="#E6EDF3"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHudCurrent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--.-A"
+                android:textColor="#40C4FF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvHudPower"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--W"
+                android:textColor="#E6EDF3"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHudTemp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°C"
+                android:textColor="#E6EDF3"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 电量进度条 -->
+    <ProgressBar
+        android:id="@+id/progressHudSoc"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginTop="5dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#00E676"
+        android:progressBackgroundTint="#30363D" />
+
+    <!-- 状态行：压差 + 充/放/均衡MOS指示灯 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvHudDelta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Δ--mV"
+            android:textColor="#9BA3B0"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvHudChgMos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_off"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:text="充"
+            android:textColor="#E6EDF3"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvHudDsgMos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_pill_off"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:text="放"
+            android:textColor="#E6EDF3"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvHudBalMos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_pill_off"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:text="均"
+            android:textColor="#E6EDF3"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- 轻触展开的详情面板 (默认收起，不遮挡导航) -->
+    <LinearLayout
+        android:id="@+id/layoutHudDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="6dp"
+            android:background="#21262D" />
+
+        <TextView
+            android:id="@+id/tvHudCellExtremes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="高: --   低: --   均: --"
+            android:textColor="#E6EDF3"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvHudCapacity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="余量: -- Ah"
+            android:textColor="#9BA3B0"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvHudMosTemp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="MOS: --°C"
+            android:textColor="#9BA3B0"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnHudReconnect"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_off"
+                android:gravity="center"
+                android:paddingVertical="4dp"
+                android:text="重连保护板"
+                android:textColor="#40C4FF"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnHudOpenApp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_off"
+                android:gravity="center"
+                android:paddingVertical="4dp"
+                android:text="打开主界面"
+                android:textColor="#E6EDF3"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
